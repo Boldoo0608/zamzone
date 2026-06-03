@@ -3,8 +3,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 
 // ─── Storage (in-memory) ───────────────────────────────────────────────────
 let USERS_DB = [
-  { id: 1, username: "admin", password: "admin123", role: "Админ", name: "А. Алтанбагана", avatar: "А", approved: true },
-  { id: 2, username: "engineer", password: "eng123", role: "Инженер", name: "Б. Болд", avatar: "Б", approved: true },
+  { id: 1, username: "Boldbayar", password: "88060594", role: "Админ", name: "Boldbayar", avatar: "Б", approved: true },
 ];
 let PENDING_USERS = [];
 let nextUserId = 3;
@@ -323,9 +322,7 @@ function LoginPage({ onLogin }) {
           </div>
         )}
 
-        <div style={{ background: "#0f172a", borderRadius: 10, padding: "10px 14px", marginBottom: 20, border: "1px solid #1e3a5f" }}>
-          <p style={{ margin: 0, color: "#94a3b8", fontSize: 11 }}>🔑 <strong style={{ color: "#f97316" }}>Admin:</strong> admin / admin123 &nbsp;|&nbsp; <strong style={{ color: "#3b82f6" }}>Инженер:</strong> engineer / eng123</p>
-        </div>
+
 
         <div style={{ marginBottom: 14 }}>
           <label style={labelStyle}>НЭВТРЭХ НЭР</label>
@@ -544,7 +541,12 @@ function UsersPage({ user }) {
               <p style={{ margin: 0, color: "#f1f5f9", fontSize: 14, fontWeight: 600 }}>{u.name}</p>
               <p style={{ margin: "3px 0 0", color: "#64748b", fontSize: 11 }}>@{u.username}</p>
             </div>
-            <span style={{ background: (roleColor[u.role] || "#64748b") + "22", color: roleColor[u.role] || "#64748b", padding: "3px 10px", borderRadius: 20, fontSize: 11, fontWeight: 600 }}>{u.role}</span>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>
+              <span style={{ background: (roleColor[u.role] || "#64748b") + "22", color: roleColor[u.role] || "#64748b", padding: "3px 10px", borderRadius: 20, fontSize: 11, fontWeight: 600 }}>{u.role}</span>
+              {user.role === "Админ" && u.role !== "Админ" && (
+                <button onClick={() => { if(window.confirm(u.name + " бүртгэлийг устгах уу?")) { USERS_DB.splice(USERS_DB.indexOf(u), 1); setRefresh(r => r + 1); } }} style={{ background: "#EF444422", color: "#EF4444", border: "none", borderRadius: 6, padding: "3px 8px", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>🗑️ Устгах</button>
+              )}
+            </div>
           </div>
         ))}
       </div>
